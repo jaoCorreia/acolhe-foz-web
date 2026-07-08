@@ -50,6 +50,12 @@ export const IconList = (p: P) => (
     <path d="M9 9h6M9 13h6M9 17h3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
   </svg>
 );
+export const IconFlow = (p: P) => (
+  <svg width={S(p)} height={S(p)} viewBox="0 0 24 24" fill="none">
+    <path d="M4 7h11m0 0-3-3m3 3-3 3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M20 17H9m0 0 3-3m-3 3 3 3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
 export const IconAdmin = (p: P) => (
   <svg width={S(p)} height={S(p)} viewBox="0 0 24 24" fill="none">
     <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.7" />

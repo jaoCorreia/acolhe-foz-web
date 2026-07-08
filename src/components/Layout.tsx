@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import {
   IconAdmin,
+  IconFlow,
   IconHeat,
   IconHouse,
   IconList,
@@ -26,6 +27,7 @@ const NAV: NavDef[] = [
   { to: '/viaturas', label: 'Viaturas', icon: <IconTruck /> },
   { to: '/mapa-de-calor', label: 'Calor', icon: <IconHeat /> },
   { to: '/casas', label: 'Casas', icon: <IconHouse /> },
+  { to: '/encaminhamentos', label: 'Fluxo', icon: <IconFlow /> },
   { to: '/parceiros', label: 'Parceiros', icon: <IconPartners /> },
   { to: '/pessoas', label: 'Pessoas', icon: <IconPeople /> },
   { to: '/abordagens', label: 'Abordagens', icon: <IconList /> },

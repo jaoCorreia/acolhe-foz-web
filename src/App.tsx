@@ -6,6 +6,7 @@ import Painel from './pages/Painel';
 import Viaturas from './pages/Viaturas';
 import Heatmap from './pages/Heatmap';
 import Casas from './pages/Casas';
+import Encaminhamentos from './pages/Encaminhamentos';
 import Parceiros from './pages/Parceiros';
 import Pessoas from './pages/Pessoas';
 import PessoaDetalhe from './pages/PessoaDetalhe';
@@ -32,6 +33,7 @@ export default function App() {
       <Route path="/viaturas" element={<Protected><Viaturas /></Protected>} />
       <Route path="/mapa-de-calor" element={<Protected><Heatmap /></Protected>} />
       <Route path="/casas" element={<Protected><Casas /></Protected>} />
+      <Route path="/encaminhamentos" element={<Protected><Encaminhamentos /></Protected>} />
       <Route path="/parceiros" element={<Protected><Parceiros /></Protected>} />
       <Route path="/pessoas" element={<Protected><Pessoas /></Protected>} />
       <Route path="/pessoas/:id" element={<Protected><PessoaDetalhe /></Protected>} />
