@@ -1,0 +1,217 @@
+/* ACOLHE Foz · design system (dark / blue) — espelha o handoff de design */
+:root {
+  --bg: #0e1320;
+  --bg-deep: #0b0f18;
+  --panel: #151d2c;
+  --panel-2: #10141d;
+  --input: #171f2e;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+
+  --text: #eef3fb;
+  --text-muted: #8a97ad;
+  --text-dim: #5e6b80;
+  --label-blue: #7d93c4;
+
+  --blue: #4f86f7;
+  --blue-2: #5b8ef9;
+  --blue-3: #3f6fd6;
+  --grad-blue: linear-gradient(150deg, #5b8ef9, #3f6fd6);
+
+  --green: #45c47e;
+  --green-soft: #7fd3a3;
+  --orange: #f2a44d;
+  --orange-soft: #f2c184;
+  --red: #ef6360;
+  --red-soft: #ef9c99;
+  --purple: #7a4f86;
+
+  --radius: 14px;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; padding: 0; height: 100%; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #232c3e; border-radius: 8px; }
+
+.mono { font-family: var(--mono); }
+
+/* Layout ------------------------------------------------------------------ */
+.app-shell { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 110px; background: var(--bg-deep); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; padding: 20px 0; gap: 6px;
+  position: sticky; top: 0; height: 100vh;
+}
+.sidebar .logo {
+  width: 42px; height: 42px; border-radius: 12px; background: var(--grad-blue);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+  box-shadow: 0 8px 22px rgba(79, 134, 247, 0.35);
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 5px; width: 78px;
+  padding: 11px 0; border-radius: 12px; color: var(--text-dim); font-size: 9.5px; border: none;
+  background: transparent; transition: background 0.15s, color 0.15s;
+}
+.nav-item:hover { background: rgba(255, 255, 255, 0.04); color: var(--text-muted); }
+.nav-item.active { background: rgba(79, 134, 247, 0.14); color: #7fa3f0; font-weight: 600; }
+.nav-item svg { width: 20px; height: 20px; }
+
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 28px; border-bottom: 1px solid var(--border);
+}
+.topbar h1 { font-size: 21px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+.topbar .sub { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+.content { padding: 22px 28px; display: flex; flex-direction: column; gap: 18px; }
+
+/* Cards ------------------------------------------------------------------- */
+.card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px;
+}
+.row { display: flex; gap: 16px; }
+.row > * { min-width: 0; }
+.grid { display: grid; gap: 16px; }
+
+.kpi { flex: 1; }
+.kpi .label { font-size: 10.5px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.kpi .value { font-size: 28px; font-weight: 800; margin-top: 6px; }
+.kpi .delta { font-size: 10.5px; margin-top: 2px; color: var(--text-muted); }
+.kpi .delta.up { color: var(--green-soft); }
+.kpi .delta.warn { color: var(--red-soft); }
+
+.section-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+.muted { color: var(--text-muted); }
+.label-blue { color: var(--label-blue); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* Badges / pills ---------------------------------------------------------- */
+.badge { font-size: 10.5px; font-weight: 700; padding: 5px 9px; border-radius: 6px; }
+.badge.green { color: var(--green-soft); background: rgba(69, 196, 126, 0.13); }
+.badge.orange { color: var(--orange-soft); background: rgba(242, 164, 77, 0.13); }
+.badge.red { color: var(--red-soft); background: rgba(239, 99, 96, 0.13); }
+.badge.blue { color: #9db1da; background: rgba(79, 134, 247, 0.13); }
+
+.live-dot { position: relative; display: inline-flex; width: 7px; height: 7px; }
+.live-dot::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--green);
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* Buttons / inputs -------------------------------------------------------- */
+.btn {
+  border: none; background: var(--grad-blue); color: #fff; font-size: 14px; font-weight: 700;
+  padding: 12px 16px; border-radius: 12px; box-shadow: 0 10px 22px rgba(79, 134, 247, 0.34);
+}
+.btn.ghost { background: var(--input); border: 1px solid var(--border-strong); box-shadow: none; color: var(--text); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.input, select.input, textarea.input {
+  width: 100%; background: var(--input); border: 1px solid var(--border); border-radius: 12px;
+  padding: 13px 14px; font-size: 14px; color: var(--text); outline: none;
+}
+.input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(79, 134, 247, 0.13); }
+.field-label { font-size: 11.5px; color: var(--text-muted); margin-bottom: 6px; display: block; }
+
+/* Tables ------------------------------------------------------------------ */
+table.data { width: 100%; border-collapse: collapse; }
+table.data th {
+  text-align: left; font-size: 10.5px; font-weight: 700; color: var(--text-dim);
+  letter-spacing: 0.08em; padding: 12px 14px; border-bottom: 1px solid var(--border); text-transform: uppercase;
+}
+table.data td { padding: 13px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); font-size: 13px; }
+table.data tr:hover td { background: rgba(255, 255, 255, 0.02); }
+/* Cards com tabela rolam horizontalmente quando a tabela não cabe */
+.card:has(table.data) { overflow-x: auto; }
+
+/* Progress / bars --------------------------------------------------------- */
+.bar-track { height: 24px; background: var(--panel-2); border-radius: 8px; overflow: hidden; position: relative; }
+.bar-fill { height: 100%; border-radius: 8px; }
+.bar-fill.ok { background: linear-gradient(90deg, #45c47e, #3aa86b); }
+.bar-fill.warn { background: linear-gradient(90deg, #f2a44d, #e08a2a); }
+.bar-fill.crit { background: linear-gradient(90deg, #ef6360, #c4453f); }
+
+/* Leaflet dark tweaks ----------------------------------------------------- */
+.leaflet-container { background: #171b22; border-radius: 12px; }
+/* Número dentro da bolha do mapa de abordagens (tooltip sem caixa) */
+.bubble-count {
+  background: transparent; border: none; box-shadow: none;
+  color: #fff; font-weight: 800; font-size: 13px;
+  text-shadow: 0 1px 3px rgba(0,0,0,.9);
+}
+.bubble-count::before { display: none; }
+.map-box { height: min(68vh, 640px); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+
+/* Layouts de página com painel lateral (ex.: Viaturas) --------------------- */
+.split { flex-direction: row; align-items: flex-start; }
+.side-panel { width: 320px; flex: none; display: flex; flex-direction: column; gap: 10px; }
+
+/* Linhas de ocupação (Casas) ----------------------------------------------- */
+.shelter-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.shelter-name { width: 220px; flex: none; }
+.shelter-nums { width: 120px; text-align: right; flex: none; }
+
+/* Login ------------------------------------------------------------------- */
+.login-wrap {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(120% 60% at 50% -10%, #1a2740 0%, #0e1320 60%); padding: 24px;
+}
+.login-card { width: 100%; max-width: 380px; display: flex; flex-direction: column; }
+.error-text { color: var(--red-soft); font-size: 12.5px; }
+.center { display: flex; align-items: center; justify-content: center; }
+.spinner { width: 26px; height: 26px; border: 3px solid rgba(255,255,255,.15); border-top-color: var(--blue); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Responsividade ----------------------------------------------------------- */
+.nav-item.logout { margin-top: auto; }
+
+/* ≤1024px — notebook pequeno / tablet paisagem: cards quebram linha */
+@media (max-width: 1024px) {
+  .topbar { padding: 16px 18px; }
+  .content { padding: 16px 18px; gap: 14px; }
+  .row { flex-wrap: wrap; }
+  .row > * { flex: 1 1 260px; }
+}
+
+/* ≤768px — tablet retrato / celular: sidebar vira barra inferior */
+@media (max-width: 768px) {
+  .app-shell { flex-direction: column; }
+  .sidebar {
+    position: fixed; bottom: 0; top: auto; left: 0; right: 0; z-index: 1000;
+    width: 100%; height: 64px; flex-direction: row; align-items: center;
+    padding: 0 8px; gap: 2px; overflow-x: auto; overflow-y: hidden;
+    border-right: none; border-top: 1px solid var(--border-strong);
+  }
+  .sidebar .logo { display: none; }
+  .nav-item { width: auto; min-width: 62px; flex: none; padding: 8px 6px; }
+  .nav-item.logout { margin-top: 0; margin-left: auto; }
+  .main { padding-bottom: 84px; }
+  .split { flex-direction: column; }
+  .side-panel { width: 100%; }
+  .map-box { height: min(60vh, 520px); }
+  /* Tabelas rolam horizontalmente em vez de espremer o layout */
+  table.data { min-width: 560px; }
+  .shelter-name { flex-basis: 100%; width: auto; }
+  .shelter-nums { width: auto; margin-left: auto; }
+}
+
+/* ≤480px — celular: densidade menor */
+@media (max-width: 480px) {
+  .topbar { flex-wrap: wrap; gap: 10px; padding: 14px; }
+  .topbar h1 { font-size: 18px; }
+  .content { padding: 12px; gap: 12px; }
+  .card { padding: 14px; }
+  .kpi .value { font-size: 22px; }
+  .map-box { height: min(55vh, 420px); }
+  .btn { padding: 10px 14px; font-size: 13px; }
+}
