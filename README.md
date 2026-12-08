@@ -6,7 +6,7 @@ BI e gestão para SEAS / Centro POP. Consome a API NestJS. Tema dark/blue do han
 
 ```bash
 cp .env.example .env     # VITE_API_URL=http://localhost:3000/api
-                         # VITE_CARTO_KEY=<sua chave> (mapas escuros CARTO)
+                         # VITE_CARTO_KEY opcional (vazio = OSM escurecido)
 npm install
 npm run dev              # http://localhost:5173
 ```

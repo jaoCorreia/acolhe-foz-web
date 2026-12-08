@@ -215,3 +215,9 @@ table.data tr:hover td { background: rgba(255, 255, 255, 0.02); }
   .map-box { height: min(55vh, 420px); }
   .btn { padding: 10px 14px; font-size: 13px; }
 }
+
+/* Tiles do OpenStreetMap escurecidos para o tema dark (ver BaseMap.tsx).
+   Só afeta a camada base; heatmap e marcadores ficam com as cores originais. */
+.map-tiles-dark {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.35);
+}

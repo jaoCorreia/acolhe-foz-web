@@ -7,17 +7,10 @@ import { TileLayer } from 'react-leaflet';
  * https://carto.com/basemaps/apikey). Sem ela os tiles aparecem com a marca
  * d'água "API KEY REQUIRED". Defina VITE_CARTO_KEY no .env.
  *
- * Se a chave não estiver definida, cai para os tiles padrão do OpenStreetMap
- * para o mapa continuar utilizável em desenvolvimento.
+ * Sem chave (padrão), usa os tiles gratuitos do OpenStreetMap escurecidos via
+ * CSS (classe .map-tiles-dark em theme.css) para combinar com o tema dark.
  */
 const CARTO_KEY = import.meta.env.VITE_CARTO_KEY?.trim();
-
-if (!CARTO_KEY && import.meta.env.DEV) {
-  console.warn(
-    '[BaseMap] VITE_CARTO_KEY não definida — usando tiles do OpenStreetMap. ' +
-      'Peça uma chave gratuita em https://carto.com/basemaps/apikey',
-  );
-}
 
 export function BaseMap() {
   if (CARTO_KEY) {
@@ -34,6 +27,7 @@ export function BaseMap() {
   return (
     <TileLayer
       url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+      className="map-tiles-dark"
       attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       maxZoom={19}
     />
