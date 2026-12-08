@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { CircleMarker, MapContainer, Popup, TileLayer, Tooltip } from 'react-leaflet';
+import { CircleMarker, MapContainer, Popup, Tooltip } from 'react-leaflet';
+import { BaseMap } from '../components/BaseMap';
 import { api } from '../api/client';
 import { TopBar } from '../components/Layout';
 
@@ -84,10 +85,7 @@ export default function Viaturas() {
         <div className="card" style={{ flex: 1, padding: 0, minWidth: 0, alignSelf: 'stretch', width: '100%' }}>
           <div className="map-box">
             <MapContainer center={FOZ_CENTER} zoom={13} style={{ height: '100%', width: '100%' }}>
-              <TileLayer
-                url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-                attribution="&copy; OpenStreetMap &copy; CARTO"
-              />
+              <BaseMap />
               {geo.map((r) => {
                 const color = agentColor.get(r.user?.id ?? 'desconhecido') ?? TEAM_COLORS[0];
                 return (

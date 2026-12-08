@@ -5,6 +5,8 @@ RUN npm install
 COPY . .
 ARG VITE_API_URL
 ENV VITE_API_URL=$VITE_API_URL
+ARG VITE_CARTO_KEY
+ENV VITE_CARTO_KEY=$VITE_CARTO_KEY
 RUN npm run build
 
 FROM nginx:alpine AS runtime

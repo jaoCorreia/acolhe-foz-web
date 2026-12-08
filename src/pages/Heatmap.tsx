@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { MapContainer, TileLayer, useMap } from 'react-leaflet';
+import { MapContainer, useMap } from 'react-leaflet';
+import { BaseMap } from '../components/BaseMap';
 import L from 'leaflet';
 // heatmap.js + plugin Leaflet: raio em escala geográfica (scaleRadius) e
 // núcleos saturados — qualidade muito superior ao leaflet.heat.
@@ -131,10 +132,7 @@ export default function Heatmap() {
         <div className="card" style={{ flex: 1, padding: 0, minWidth: 0, width: '100%' }}>
           <div className="map-box">
             <MapContainer center={FOZ_CENTER} zoom={14} style={{ height: '100%', width: '100%' }} ref={mapRef}>
-              <TileLayer
-                url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-                attribution='&copy; OpenStreetMap &copy; CARTO'
-              />
+              <BaseMap />
               {heat.data && <HeatLayer points={heat.data} />}
             </MapContainer>
           </div>
