@@ -2,6 +2,8 @@
 
 interface ImportMetaEnv {
   readonly VITE_API_URL: string;
+  /** API key gratuita dos basemaps CARTO (https://carto.com/basemaps/apikey) */
+  readonly VITE_CARTO_KEY?: string;
 }
 interface ImportMeta {
   readonly env: ImportMetaEnv;
